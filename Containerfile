@@ -1,4 +1,4 @@
-FROM ghcr.io/home-assistant/home-assistant:2026.12.0
+FROM ghcr.io/home-assistant/home-assistant:2026.12.1
 
 COPY ./src/config /config
 
