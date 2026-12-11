@@ -1,6 +1,5 @@
 # Home Assistant
 
-[![Check releases](https://github.com/x-real-ip/home-assistant/actions/workflows/new-release-monitor.yaml/badge.svg)](https://github.com/x-real-ip/home-assistant/actions/workflows/new-release-monitor.yaml)
 [![CI/CD](https://github.com/x-real-ip/home-assistant/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/x-real-ip/home-assistant/actions/workflows/ci-cd.yaml)
 ![GitHub repo size](https://img.shields.io/github/repo-size/x-real-ip/home-assistant?logo=Github)
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/y/x-real-ip/home-assistant?logo=github)
