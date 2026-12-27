@@ -1,5 +1,6 @@
 ---
 # Activity points from Open Strength (read-only endpoint, own token)
+# Goal, carried over, remaining, progress and streak are about today's goal.
 resource: http://open-strength.tools.svc.cluster.local/api/integration/v1/activity
 headers:
   Authorization: !secret open_strength_authorization
@@ -41,6 +42,16 @@ sensor:
     icon: mdi:flag-checkered
     unit_of_measurement: points
     value_template: "{{ value_json.goal }}"
+    json_attributes:
+      - dailyGoal
+
+  # Above 0: short from earlier days, added to today's goal. Below 0: extra.
+  - name: Activity points carried over
+    unique_id: open_strength_activity_points_carried
+    icon: mdi:swap-vertical
+    unit_of_measurement: points
+    state_class: measurement
+    value_template: "{{ value_json.carried }}"
 
   - name: Activity points remaining
     unique_id: open_strength_activity_points_remaining
@@ -58,5 +69,5 @@ sensor:
   - name: Activity points streak
     unique_id: open_strength_activity_points_streak
     icon: mdi:fire
-    unit_of_measurement: weeks
+    unit_of_measurement: days
     value_template: "{{ value_json.streak }}"
