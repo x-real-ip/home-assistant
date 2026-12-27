@@ -1,0 +1,62 @@
+---
+# Activity points from Open Strength (read-only endpoint, own token)
+resource: http://open-strength.tools.svc.cluster.local/api/integration/v1/activity
+headers:
+  Authorization: !secret open_strength_authorization
+scan_interval: 300
+timeout: 10
+sensor:
+  - name: Activity points week
+    unique_id: open_strength_activity_points_week
+    icon: mdi:run
+    unit_of_measurement: points
+    state_class: measurement
+    value_template: "{{ value_json.points }}"
+    json_attributes:
+      - week
+      - start
+      - end
+      - byGroup
+
+  - name: Activity points today
+    unique_id: open_strength_activity_points_today
+    icon: mdi:walk
+    unit_of_measurement: points
+    state_class: measurement
+    value_template: "{{ value_json.today.points }}"
+    json_attributes_path: "$.today"
+    json_attributes:
+      - date
+      - byGroup
+
+  - name: Activity points strength week
+    unique_id: open_strength_activity_points_strength_week
+    icon: mdi:dumbbell
+    unit_of_measurement: points
+    state_class: measurement
+    value_template: "{{ value_json.byGroup.strength }}"
+
+  - name: Activity points goal
+    unique_id: open_strength_activity_points_goal
+    icon: mdi:flag-checkered
+    unit_of_measurement: points
+    value_template: "{{ value_json.goal }}"
+
+  - name: Activity points remaining
+    unique_id: open_strength_activity_points_remaining
+    icon: mdi:flag-outline
+    unit_of_measurement: points
+    value_template: "{{ value_json.remaining }}"
+
+  - name: Activity points progress
+    unique_id: open_strength_activity_points_progress
+    icon: mdi:percent
+    unit_of_measurement: "%"
+    state_class: measurement
+    value_template: "{{ value_json.percent }}"
+
+  - name: Activity points streak
+    unique_id: open_strength_activity_points_streak
+    icon: mdi:fire
+    unit_of_measurement: weeks
+    value_template: "{{ value_json.streak }}"
